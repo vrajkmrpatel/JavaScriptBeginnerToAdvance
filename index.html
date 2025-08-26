@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            color: black;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- <button type="button" onclick="document.getElementById('demo').style.fontSize = '88px'">Click to Enlarge</button>
+    <button type="button" onclick="document.getElementById('demo').style.fontSize = '16px'">Click to Reduce</button> -->
+    <button type="button" onclick="darkMode()">DARK MODE</button>
+    <button type="button" onclick="lightMode()">LIGHT MODE</button>
+    <button type="button" onclick="onGot()">GET History!</button>
+
+    <!-- <p id="demo">THIS IS MY KINGDOM!</p> -->
+</body>
+<!-- <script src="first.js"></script> -->
+<script>
+
+    //     window.onbeforeunload = function() {
+    //   return "Data will be lost if you leave the page, are you sure?";
+    // };
+    function darkMode() {
+
+        console.log("Dark Mode Activated !!");
+        document.body.style.backgroundColor = 'black';
+        document.getElementById('demo').style.color = "white";
+    };
+    function lightMode() {
+
+        console.log("Light Mode Activated !!");
+        document.body.style.backgroundColor = 'white';
+        document.getElementById('demo').style.color = "black";
+    };
+
+
+
+    function onGot(historyItems) {
+        for (const item of historyItems) {
+            console.log(item.url);
+            console.log(new Date(item.lastVisitTime));
+        }
+    }
+
+    browser.history.search({ text: "" }).then(onGot);
+
+
+</script>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Listner</title>
+</head>
+<body style="background-color: #414141; color: white;">
+    <div class="container">        
+        <h1 id="head1"  style="cursor: pointer;">heading 1</h1>
+        <h1 id="head2"  style="cursor: pointer;">heading 2</h1>
+        <h1 id="head3"  style="cursor: pointer;">heading 3</h1>
+        <h1 id="head4"  style="cursor: pointer;">heading 4</h1>
+        <h1 id="head5"  style="cursor: pointer;">heading 5</h1>
+        <!-- <h1 id="head" onclick="alert('event')" style="cursor: pointer;">Event Listner</h1> -->
+        <h1 id="google"><a href="https://www.google.com" style="text-decoration: none; color: aliceblue;">Google</a></h1>
+    </div>
+</body>
+<script>
+    //Learn this things in Events IN JS
+    // type, timeStamp , deafaultPrevented
+    // target, toElement, srcElement , currentTarget
+    // clientX, clientY, screenX, screenY
+    // altKey, ctrlKey, shiftKey, keyCode
+
+
+
+    // document.getElementById('head').onclick = function(){
+        //     alert('event happened')
+        // }
+
+
+
+    // Event Propogation
+    // Bubbling 
+
+    // true = capturing mode on means captured elements from top to bottom
+    // flase = default option, captures elements from bottom to top
+    // document.querySelector('.container').addEventListener('click',function(e){
+    //     console.log('clicked inside container')
+    // },false)
+
+    // document.getElementById('head3').addEventListener('click',function(e){
+    //    console.log('clicked inside head3')
+    //    e.stopPropagation() // bubble stops capturing in child elements only
+    // },false)
+
+    // document.getElementById('google').addEventListener('click',function(e){
+    //     e.preventDefault()
+    //     console.log('google clicked')
+    //     e.stopPropagation()
+    // },false)
+
+
+    // Project to remove element when clicked
+
+    document.querySelector('.container').addEventListener('click',function(e){
+        e.target.remove()
+        console.log(e.target.id);
+    },false)
+
+    </script>
+</html>
