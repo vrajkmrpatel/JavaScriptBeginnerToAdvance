@@ -71,3 +71,12 @@
 // // Add amzon at the end
 // companies.push("Amazon");
 // console.log(companies)
+
+
+// const fruits = ["Banana", "Orange", "Apple", "Mango"];
+// document.getElementById("demo1").innerHTML = fruits.pop();
+// document.getElementById("demo2").innerHTML = fruits;
+
+// document.getElementById("demo3").innerHTML = fruits.push("Kiwi");
+// document.getElementById("demo4").innerHTML = fruits;
+

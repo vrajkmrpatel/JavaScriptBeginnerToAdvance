@@ -62,19 +62,62 @@ function calculator(a, b, sumCallBack) {
 //   reject("some error ocured");
 // });
 
-// function getData(dataId, getNextData) {
-//   return new Promise((resolve, reject) => {
-//     setTimeout(() => {
-//     //   console.log("data", dataId);
-//     //   resolve("success");
-//     reject("error")
-//       if (getNextData) {
-//         getNextData();
-//       }
-//     }, 5000);
-//   });
-// }
+function getData(dataId, getNextData) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("data", dataId);
+      resolve("success");
+      reject("error");
+      if (getNextData) {
+        getNextData();
+      }
+    }, 2000);
+  });
+}
 
+// Async-await
+async function getAllData() {
+  console.log("getting data1...");
+  await getData(1); 
+  console.log("getting data2..."); 
+  await getData(2);
+  console.log("getting data3..."); 
+  await getData(3);
+  console.log("getting data4..."); 
+  await getData(4);
+}
+
+// converting getAllData() function to IIFE - Imediately invocked Function expression
+
+// (async () => {
+//   console.log("getting data1...");
+//   await getData(1); 
+//   console.log("getting data2..."); 
+//   await getData(2);
+//   console.log("getting data3..."); 
+//   await getData(3);
+//   console.log("getting data4..."); 
+//   await getData(4);
+// })();
+
+// getData(1).then((res) => {
+//   console.log(res);
+//   getData(2).then((res) => {
+//     console.log(res);
+//   });
+// });
+
+// Promise chaining
+// getData(1)
+//   .then((res) => {
+//     return getData(2);
+//   })
+//   .then((res) => {
+//     return getData(3);
+//   })
+//   .then((res) => {
+//     console.log(res);
+//   });
 
 // Promises .then() & .catch()
 
@@ -100,3 +143,58 @@ function calculator(a, b, sumCallBack) {
 //     console.log("rejected", err);
 // });
 
+function asyncFunc1() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("data1");
+      resolve("success");
+    }, 4000);
+  });
+}
+
+function asyncFunc2() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("data2");
+      resolve("success");
+    }, 4000);
+  });
+}
+
+// console.log("fetching data1...");
+// let p1 = asyncFunc1();
+// p1.then((res) => {
+//   console.log("fetching data2...");
+//   let p2 = asyncFunc2();
+//   p2.then((res) => {});
+// });
+
+// console.log("fetching data1...");
+// asyncFunc1().then((res) =>{
+//   console.log("fetching data2...");
+//   asyncFunc2().then((res) => {})
+// });
+
+// Async - await
+// Always it returns a Promise
+// await pauses the execution of its surrounding async function until the promise is settled.
+
+async function hello() {
+  console.log("Hello");
+}
+
+function api() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("weather data");
+      resolve(200);
+    }, 2000);
+  });
+}
+
+async function getWeatherData() {
+  await api(); //1st
+  await api(); //2nd
+}
+
+ 
